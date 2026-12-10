@@ -1,35 +1,29 @@
-# Aeon Android
+# Aeon Android — v0.10.3 preview
 
-Aeon Android v0.10.3 is an Android application wrapper around the existing Aeon Python cognitive engine. The reviewed source bundle is currently delivered in the project conversation as `AeonAndroid_v0.10.3_reviewed_source.zip`.
+This repository contains the CI build configuration for the Aeon Android v0.10.3 source release.
 
-**Repository state:** this GitHub repository is currently only a landing-page bootstrap. The reviewed source tree and the GitHub Actions build workflow have not yet been committed here. Do not assume that a clone of this repository is currently buildable.
+## Add the source bundle once
 
-## Reviewed source bundle
+The connected GitHub integration can edit repository text files, but it cannot upload a local binary archive to this repository. I prepared a clean source archive for that one upload:
 
-The archive includes the Android Studio/Gradle project, Python engine, tests, architecture documentation, third-party notices, and review notes. It excludes Python bytecode and local test caches.
+**File to add:** `AeonAndroid_v0.10.3_source.zip`
 
-## Verification status
+Download the prepared archive from this ChatGPT conversation, then on GitHub open this repository, choose **Add file → Upload files**, upload it at the repository root, and commit the change to `main`. The archive contains the complete Android project under `AeonAndroid/`; generated Python bytecode and local test caches were excluded.
 
-- Host-side Python regression suite: 12 tests passed.
+## Automated build
+
+Once the archive is committed, **Aeon Android CI** starts automatically. It extracts the source, runs the host-side Python test and compilation check, builds a debug APK using JDK 17, Python 3.13, Android SDK platform 36, build tools 36.0.0, and Gradle 8.13, then uploads the APK as the `aeon-debug-apk` artifact.
+
+To retrieve it, open **Actions → Aeon Android CI → latest successful run → Artifacts**.
+
+## Local verification already completed
+
+In the prepared source tree:
+- Host-side regression test: 1 passed.
 - Python source compilation: passed.
-- Android APK build: not yet run; this development environment did not have Gradle or the Android SDK.
-- Physical-device install / launch: not yet run.
-- Live Hugging Face chat and embedding calls: not yet run; no user token was supplied.
 
-## Intended build requirements
-
-JDK 17, Android SDK platform 36, build tools 36.0.0, Gradle 8.13, and Python 3.13.
-
-From the extracted `AeonAndroid/` project directory:
-
-```bash
-python -m pip install --upgrade pytest
-python -m pytest -q
-gradle --no-daemon :app:assembleDebug
-```
-
-The debug APK should be produced at `app/build/outputs/apk/debug/app-debug.apk`.
+Those checks do not verify the Android APK, physical-device launch, or live Hugging Face inference. The Actions result will provide the first actual APK build check. Physical-device and live-provider checks remain separate.
 
 ## Security
 
-The Android app is designed to keep the Hugging Face token encrypted with Android Keystore. Never commit a personal token or an APK configured with a personal token.
+No personal Hugging Face token is included in the source archive. The app is designed to encrypt the configured token using Android Keystore. Never upload a personal token, local `.env` file, or an APK configured with a personal token.
