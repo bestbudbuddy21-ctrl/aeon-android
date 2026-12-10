@@ -1,0 +1,8 @@
+# Never commit personal tokens or local Android configuration
+.env
+.env.*
+!.env.example
+local.properties
+
+# Source archive (tracked only when explicitly added)
+*.zip
