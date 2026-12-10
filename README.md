@@ -1,18 +1,26 @@
 # Aeon Android
 
-This repository tracks the Aeon Android v0.10.3 reviewed source bundle and its automated Android build.
+Aeon Android v0.10.3 is an Android application wrapper around the existing Aeon Python cognitive engine. The reviewed source bundle is currently delivered in the project conversation as `AeonAndroid_v0.10.3_reviewed_source.zip`.
 
-## Get the source
+**Repository state:** this GitHub repository is currently only a landing-page bootstrap. The reviewed source tree and the GitHub Actions build workflow have not yet been committed here. Do not assume that a clone of this repository is currently buildable.
 
-Download `AeonAndroid_v0.10.3_reviewed_source.zip` from the repository and extract it. The project root is the `AeonAndroid/` directory inside the archive.
+## Reviewed source bundle
 
-The bundle contains the complete Android Studio/Gradle project, Python cognitive engine, tests, architecture notes, and third-party notices. It excludes Python bytecode and local build/test caches.
+The archive includes the Android Studio/Gradle project, Python engine, tests, architecture documentation, third-party notices, and review notes. It excludes Python bytecode and local test caches.
 
-## Build and test
+## Verification status
 
-Requirements: JDK 17, Android SDK platform 36, Android build tools 36.0.0, Gradle 8.13, and Python 3.13.
+- Host-side Python regression suite: 12 tests passed.
+- Python source compilation: passed.
+- Android APK build: not yet run; this development environment did not have Gradle or the Android SDK.
+- Physical-device install / launch: not yet run.
+- Live Hugging Face chat and embedding calls: not yet run; no user token was supplied.
 
-From the extracted `AeonAndroid/` directory:
+## Intended build requirements
+
+JDK 17, Android SDK platform 36, build tools 36.0.0, Gradle 8.13, and Python 3.13.
+
+From the extracted `AeonAndroid/` project directory:
 
 ```bash
 python -m pip install --upgrade pytest
@@ -20,12 +28,8 @@ python -m pytest -q
 gradle --no-daemon :app:assembleDebug
 ```
 
-The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+The debug APK should be produced at `app/build/outputs/apk/debug/app-debug.apk`.
 
-GitHub Actions runs the same Python regression tests and then builds the APK. The resulting APK is uploaded as the `aeon-debug-apk` workflow artifact.
+## Security
 
-## Current verification boundary
-
-The reviewed source bundle passed 10 host-side Python regression tests. An Android APK build, device launch, and live Hugging Face inference are not yet verified. Those require the Android build environment and a valid Hugging Face token/model accessible to the user's account.
-
-The application uses Android Keystore for token encryption. Never commit a personal Hugging Face token or an APK configured with a personal token.
+The Android app is designed to keep the Hugging Face token encrypted with Android Keystore. Never commit a personal token or an APK configured with a personal token.
